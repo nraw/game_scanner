@@ -4,8 +4,7 @@ import pytest
 
 from game_scanner.errors import (NoSearchMatchesError, SearchAPIError,
                                  SearchQuotaExceededError)
-from game_scanner.search_provider import (BraveSearchProvider,
-                                          GoogleSearchProvider)
+from game_scanner.search_provider import BraveSearchProvider
 
 
 def _make_brave_provider():

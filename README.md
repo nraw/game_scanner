@@ -95,14 +95,14 @@ curl -X POST "https://gamescanner.vercel.app/owned" \
 4. **FastAPI Service** - Local development server
 
 ### Core Components
-- **`game_scanner/barcode2bgg.py`** - Barcode→BGG conversion using Google Search
+- **`game_scanner/barcode2bgg.py`** - Barcode→BGG conversion using web search
 - **`game_scanner/user_auth.py`** - Multi-user authentication & credential encryption
 - **`game_scanner/register_play.py`** - BGG play registration
 - **`game_scanner/db.py`** - Firebase Firestore integration
 - **`api/main.py`** - Vercel serverless function handler
 
 ### Data Flow
-1. **Barcode** → Google Search → BGG page extraction → **BGG ID**
+1. **Barcode** → Web search → BGG page extraction → **BGG ID**
 2. **User Registration** → Encrypt BGG credentials → Store in Firestore
 3. **Play Registration** → Decrypt user credentials → Log to user's BGG account
 
@@ -127,9 +127,15 @@ make telegram
 Required in `.env` file or deployment environment:
 
 ```bash
-# Google Custom Search (for barcode lookup)
-GOOGLE_KEY=your_google_search_api_key
-GOOGLE_CX=your_google_search_engine_id
+# Web search (for barcode lookup). Set at least one provider. When one hits its
+# quota, the next configured one takes over: brave -> exa.
+# Bright Data is optional and only used when both are out of quota. It has no
+# automatic stop, so set a usage limit on its zone.
+SEARCH_PROVIDER=brave  # which one to start with
+BRAVE_API_KEY=your_brave_api_key
+EXA_API_KEY=your_exa_api_key
+BRIGHTDATA_API_KEY=your_brightdata_api_key
+BRIGHTDATA_ZONE=your_serp_zone_name
 
 # BGG Service Account (fallback/legacy)
 BGG_USERNAME=service_account_username

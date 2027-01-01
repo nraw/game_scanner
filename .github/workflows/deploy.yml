@@ -22,8 +22,6 @@ jobs:
       run: |
         docker run -d --restart unless-stopped \
         --name game_scanner \
-        -e GOOGLE_KEY=${{ secrets.GOOGLE_KEY }} \
-        -e GOOGLE_CX=${{ secrets.GOOGLE_CX }} \
         -e GH_TOKEN=${{ secrets.GH_TOKEN }} \
         -e BGG_USERNAME=${{ secrets.BGG_USERNAME }} \
         -e BGG_PASS=${{ secrets.BGG_PASS }} \
@@ -33,5 +31,8 @@ jobs:
         -e FIRESTORE_KEY='${{ secrets.FIRESTORE_KEY }}' \
         -e BGG_API_KEY=${{ secrets.BGG_API_KEY }} \
         -e BRAVE_API_KEY=${{ secrets.BRAVE_API_KEY }} \
+        -e EXA_API_KEY=${{ secrets.EXA_API_KEY }} \
+        -e BRIGHTDATA_API_KEY=${{ secrets.BRIGHTDATA_API_KEY }} \
+        -e BRIGHTDATA_ZONE=${{ secrets.BRIGHTDATA_ZONE }} \
         -e SEARCH_PROVIDER=${{ secrets.SEARCH_PROVIDER }} \
         game_scanner:latest python3 telegram_app.py

@@ -1,4 +1,3 @@
-import os
 import threading
 from collections import Counter
 from datetime import datetime
@@ -29,12 +28,12 @@ def _save_trace(trace):
 def barcode2bgg(query, return_id=True):
     trace = {
         "query": query,
-        "provider": os.environ.get("SEARCH_PROVIDER", "brave"),
         "timestamp": datetime.utcnow(),
     }
 
     if query.isdigit():
         barcode_response = query_google(query)
+        trace["provider"] = barcode_response.get("provider")
         trace["search_results"] = barcode_response.get("items", [])
 
         titles = get_titles(barcode_response)
@@ -60,6 +59,7 @@ def barcode2bgg(query, return_id=True):
 
     logger.info("resolved title", title=title)
     bgg_response = query_google(title, site="boardgamegeek.com/boardgame")
+    trace["provider"] = bgg_response.get("provider")
     trace["bgg_search_results"] = bgg_response.get("items", [])
 
     url = bgg_response["items"][0]["link"]
