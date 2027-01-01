@@ -43,6 +43,16 @@ def save_document(data, collection_name="games"):
     logger.info("saved document", data=data)
 
 
+def load_state(key):
+    """Return the saved app state for key, or an empty dict."""
+    doc = get_collection("app_state").document(key).get(timeout=5)
+    return doc.to_dict() or {}
+
+
+def save_state(key, data):
+    get_collection("app_state").document(key).set(data, timeout=5)
+
+
 def retrieve_document(query, collection_name="games"):
     c = get_collection(collection_name=collection_name)
     bgg_id = ""
