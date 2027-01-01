@@ -7,4 +7,4 @@ firebase-admin
 pyTelegramBotAPI
 openai
 cryptography
-sentry-sdk[flask]
+sentry-sdk[flask]>=2,<3
